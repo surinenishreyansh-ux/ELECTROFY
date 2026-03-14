@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrofy - Your Bill</title>
+    <style>
+        /* Matches your Electrofy brand styling */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #fdfbf7; color: #333; line-height: 1.6; padding-top: 50px; }
+        
+        .bill-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .bill-header {
+            text-align: center;
+            border-bottom: 2px solid #ff6b6b;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .bill-header h1 { color: #222; text-transform: uppercase; letter-spacing: 2px; }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .item-name { font-weight: bold; color: #444; }
+        .item-price { color: #ff6b6b; font-weight: bold; }
+
+        .summary {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #333;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 24px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .actions {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .pay-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .pay-btn:hover { background-color: #ff5252; transform: translateY(-2px); }
+
+        .back-link {
+            text-align: center;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .clear-cart {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bill-container">
+    <div class="bill-header">
+        <h1>Electrofy Bill</h1>
+        <p>Invoice Date: <span id="current-date"></span></p>
+    </div>
+
+    <div id="bill-items">
+        </div>
+
+    <div class="summary">
+        <div class="total-row">
+            <span>Total Amount</span>
+            <span id="grand-total">₹0</span>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="pay-btn" onclick="processPayment()">Proceed to Checkout</button>
+        <button class="clear-cart" onclick="clearCart()">Clear Cart & Reset</button>
+        <a href="index.html" class="back-link">← Continue Shopping</a>
+    </div>
+</div>
+
+<script>
+    function loadBill() {
+        const cart = JSON.parse(localStorage.getItem('electrofyCart')) || [];
+        const itemsDiv = document.getElementById('bill-items');
+        const totalSpan = document.getElementById('grand-total');
+        const dateSpan = document.getElementById('current-date');
+        
+        dateSpan.innerText = new Date().toLocaleDateString();
+        
+        if (cart.length === 0) {
+            itemsDiv.innerHTML = "<p style='text-align:center; padding: 20px;'>Your cart is empty.</p>";
+            totalSpan.innerText = "₹0";
+            return;
+        }
+
+        let total = 0;
+        itemsDiv.innerHTML = "";
+
+        cart.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'item-row';
+            row.innerHTML = `
+                <span class="item-name">${item.name}</span>
+                <span class="item-price">₹${item.price.toLocaleString()}</span>
+            `;
+            itemsDiv.appendChild(row);
+            total += item.price;
+        });
+
+        totalSpan.innerText = "₹" + total.toLocaleString();
+    }
+
+    function clearCart() {
+        if(confirm("Are you sure you want to clear your cart?")) {
+            localStorage.removeItem('electrofyCart');
+            loadBill();
+        }
+    }
+
+    function processPayment() {
+        alert("Thank you for shopping with Electrofy! This would link to your payment gateway.");
+    }
+
+    window.onload = loadBill;
+</script>
+
+</body>
+</html>

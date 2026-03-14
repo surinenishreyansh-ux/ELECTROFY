@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Electrofy - Our Story</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdfbf7; 
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 15px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #ff6b6b;
+        }
+
+        .about-hero {
+            background-color: #333;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .about-hero p {
+            font-size: 20px;
+            color: #ccc;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 60px auto;
+        }
+
+        .story-flex {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .story-text {
+            flex: 1;
+        }
+
+        .story-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        .story-text p {
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 17px;
+        }
+
+        .story-image {
+            flex: 1;
+        }
+
+        .story-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .mission-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .mission-card h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            margin-top: auto; 
+            background-color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            color: #888;
+            font-size: 14px;
+        }
+
+        footer .footer-links a {
+            color: #888;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        @media (max-width: 768px) {
+            .story-flex { flex-direction: column; text-align: center; }
+            .about-hero h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo"><marquee direction="right" scrollamount="3">Electrofy.</marquee></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="audio.html">Audio</a>
+            <a href="cameras.html">Cameras</a>
+            <a href="#" class="active">About</a>
+        </nav>
+    </header>
+
+    <section class="about-hero">
+        <h1>Our Story</h1>
+        <p>Innovation meets Elegance since 2026.</p>
+    </section>
+
+    <div class="container">
+        <div class="story-flex">
+            <div class="story-text">
+                <h2>Driven by Curiosity</h2>
+                <p>Electrofy was founded on a simple belief: high-end technology shouldn't just be functional—it should be an experience. We started as a small group of engineers and photographers in a garage, obsessed with the perfect shutter click and the deepest bass.</p>
+                <p>Today, we serve thousands of creators worldwide, providing them with the tools they need to capture reality and listen to the future.</p>
+            </div>
+            <div class="story-image">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800" alt="Electrofy Office">
+            </div>
+        </div>
+
+        <div class="mission-grid">
+            <div class="mission-card">
+                <h3>Quality First</h3>
+                <p>Every product in our collection undergoes rigorous testing to ensure it meets our "Zero Flaw" standard.</p>
+            </div>
+            <div class="mission-card">
+                <h3>Global Reach</h3>
+                <p>With warehouses in three continents, we ensure your gear reaches you faster than a camera flash.</p>
+            </div>
+            <div class="mission-card">
+                <h3>Sustainability</h3>
+                <p>We use 100% recyclable packaging and partner with carbon-neutral shipping providers.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Electrofy. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+document.querySelectorAll('.buy, .buy-btn, .buy-small').forEach(button => {
+    button.addEventListener('click', function() {
+        const card = this.closest('.product-card');
+        // Add a check to ensure the card actually exists to avoid null errors
+        if (!card) return; 
+
+        const nameEl = card.querySelector('.product-title') || card.querySelector('.p-title');
+        const priceEl = card.querySelector('.price') || card.querySelector('.p-price');
+
+        if (nameEl && priceEl) {
+            const name = nameEl.innerText;
+            const price = parseInt(priceEl.innerText.replace(/[^0-9]/g, ''));
+
+            let cart = JSON.parse(localStorage.getItem('electrofyCart')) || [];
+            cart.push({ name: name, price: price });
+            localStorage.setItem('electrofyCart', JSON.stringify(cart));
+
+            alert(name + " added to your bill!");
+        }
+    });
+});
+</body>
+</html>

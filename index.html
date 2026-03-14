@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lumina Tech - Clean Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo"><marquee direction="right">Electrofy.</marquee></div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="cart.html">Bill</a>
+            <a href="#">Support</a>
+        </nav>
+    </header>
+
+    <div class="dis">
+        <h1>Tech Simplified.</h1>
+        <p>Tune In to the Future.</p>
+        <button>Shop Collection</button>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">New Arrivals</h2>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://www.apple.com/v/iphone-17-pro/d/images/overview/welcome/hero__bdntboqignj6_xlarge.jpg" alt="Phone">
+                <h3 class="product-title">iphone 17 pro</h3>
+                <p class="product-desc">"Privacy. That's iPhone."</p>
+                <span class="price">$1499</span>
+                <button class="buy">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://hips.hearstapps.com/hmg-prod/images/apple-m4-macbook-pro-lead-672b861685fd0.jpg?crop=0.6666666666666666xw:1xh;center,top&resize=1200:*" alt="Laptop">
+                <h3 class="product-title">Air Book M4</h3>
+                <p class="product-desc">The lightest laptop we've ever made.</p>
+                <span class="price">$19,999</span>
+                <button class="buy">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://www.apple.com/v/airpods/aa/images/overview/hero_endframe__calpooy4ucr6_large.jpg" alt="Speaker">
+                <h3 class="product-title">AirPods</h3>
+                <p class="product-desc">Active noise cancellation.</p>
+                <span class="price">$999</span>
+                <button class="buy">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://www.apple.com/newsroom/images/2023/09/apple-unveils-apple-watch-ultra-2/article/Apple-Watch-Ultra-2-hero-230912_Full-Bleed-Image.jpg.large.jpg" alt="Watch">
+                <h3 class="product-title">Apple Watch Ultra 2</h3>
+                <p class="product-desc">Minimalist health tracking.</p>
+                <span class="price">$1999</span>
+                <button class="buy">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airtag-unselect-202601_GEO_IN_FMT_WHH?wid=2000&hei=2000&fmt=jpeg&qlt=90&.v=N3ZsUUU4YjZJQUNibU40dGJ4Z3QyMDd1a0ducnFkWDVMT3hQb0cvVjRqUUZzYlRyayswS3FYWmd0VTllVnp2dWFQNXpWMHVjYUU2blB2Smd0ZC9ndjlyZzc5azVsTWZHQ0d0cjBsZERLclN4aWMxRmNqTGhDSnJXeXNvS2ZCME0" alt="AirTag">
+                <h3 class="product-title">AirTag</h3>
+                <p class="product-desc">Device Tracker.</p>
+                <span class="price">$500</span>
+                <button class="buy">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREvmr8OJBNKOoCpKMK88xIjL4Ac9HjvpW2mw&s" alt="Speaker">
+                <h3 class="product-title">Home Pod</h3>
+                <p class="product-desc">Fill your room with rich audio.</p>
+                <span class="price">$99</span>
+                <button class="buy">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Electrofy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Use a function to ensure all elements are ready
+        function initCart() {
+            const buyButtons = document.querySelectorAll('.buy, .buy-btn, .buy-small');
+            
+            buyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.product-card');
+                    const name = (card.querySelector('.product-title') || card.querySelector('.p-title')).innerText;
+                    const priceText = (card.querySelector('.price') || card.querySelector('.p-price')).innerText;
+                    
+                    // Improved regex to handle commas and different currency symbols
+                    const price = parseInt(priceText.replace(/[^0-9]/g, ''));
+
+                    let cart = JSON.parse(localStorage.getItem('electrofyCart')) || [];
+                    cart.push({ name: name, price: price });
+                    localStorage.setItem('electrofyCart', JSON.stringify(cart));
+
+                    alert(name + " added to your bill!");
+                });
+            });
+        }
+
+        // Run the script
+        initCart();
+    </script>
+
+</body>
+</html>

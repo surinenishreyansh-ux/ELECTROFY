@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Electrofy - Home</title>
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif; 
+            background-color: #fdfbf7;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b6b; /* Coral Brand Color */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 15px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #ff6b6b;
+        }
+
+ 
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            color: #222;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .cta-btn {
+            background-color: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            padding: 16px 45px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            background-color: #ff5252;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .cta-btn{
+            animation: pulse 0.5s ease-in infinite;
+        }
+        @keyframes pulse{
+            0%{ transform: scale(1); }
+    50%{ transform: scale(1.1); }
+    100%{ transform: scale(1); }
+        }
+      
+        .section-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto 80px auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .view-all {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .category-grid {
+            display: flex;
+            gap: 20px;
+        }
+
+        .category-card {
+            flex: 1;
+            height: 250px;
+            background-color: #eee;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: scale(1.02);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+
+        .cat-text {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* --- 6. Product Grid --- */
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            width: 31%;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .p-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .p-price {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 18px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .buy-small {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .buy-small:hover {
+            background-color: #ff6b6b;
+        }
+
+     
+        footer {
+            margin-top: auto; 
+            background-color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            color: #888;
+            font-size: 14px;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer .footer-links a {
+            color: #888;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer .footer-links a:hover {
+            color: #ff6b6b;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo"><marquee direction="right">Electrofy.</marquee></div>
+        <nav>
+            <a href="cart.html">Bill</a>
+            <a href="http://127.0.0.1:5500/Project/About.html">About</a>
+            <a href="#">Cart (0)</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Technology designed for your lifestyle.</h1>
+        <p>Innovation that feels as good as it looks.</p>
+        <a href="#" class="cta-btn">Explore Collection</a>
+    </section>
+
+    <div class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">Shop by Category</h2>
+        </div>
+        <div class="category-grid">
+            <a href="http://127.0.0.1:5500/Project/audio.html" class="category-card">
+                <img src="https://placehold.co/600x400/333/ff6b6b?text=Audio" alt="Audio">
+                <span class="cat-text">Audio</span>
+            </a>
+
+            <a href="http://127.0.0.1:5500/Project/Wearables.html" class="category-card">
+                <img src="https://placehold.co/600x400/333/ff6b6b?text=Wearables" alt="Wearables">
+                <span class="cat-text">Wearables</span>
+            </a>
+
+            <a href="http://127.0.0.1:5500/Project/camara.html" class="category-card">
+                <img src="https://placehold.co/600x400/333/ff6b6b?text=Cameras" alt="Cameras">
+                <span class="cat-text">Cameras</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">Best Sellers</h2>
+            
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/og-airpods-max-202409?wid=1200&hei=630&fmt=jpeg&qlt=90&.v=1724144125817" alt="Product">
+                <div class="p-title">Apple Headset</div>
+                <span class="p-price">$249.00</span>
+                <button class="buy-small">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://www.apple.com/newsroom/images/2023/09/apple-unveils-apple-watch-ultra-2/article/Apple-Watch-Ultra-2-hero-230912_Full-Bleed-Image.jpg.large.jpg" alt="Watch">
+                <div class="p-title">Horizon Watch 5</div>
+                <span class="p-price">$399.00</span>
+                <button class="buy-small">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://www.sify.com/wp-content/uploads/2023/10/drone_flickr_1200.jpg" alt="Product">
+                <div class="p-title">Aero Fly Drone</div>
+                <span class="p-price">$850.00</span>
+                <button class="buy-small">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Electrofy. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+</body>
+<script>
+    // Logic to save products to the cart
+    document.querySelectorAll('.buy, .buy-btn, .buy-small').forEach(button => {
+        button.addEventListener('click', function() {
+            // Find product info from the clicked card
+            const card = this.closest('.product-card');
+            const name = (card.querySelector('.product-title') || card.querySelector('.p-title')).innerText;
+            const priceText = (card.querySelector('.price') || card.querySelector('.p-price')).innerText;
+            
+            // Convert price text (e.g., "$249.00" or "₹1,49,999") to a pure number
+            const price = parseInt(priceText.replace(/[^0-9]/g, ''));
+
+            // Get existing cart or create new empty list
+            let cart = JSON.parse(localStorage.getItem('electrofyCart')) || [];
+            
+            // Add current item
+            cart.push({ name: name, price: price });
+
+            // Save back to LocalStorage
+            localStorage.setItem('electrofyCart', JSON.stringify(cart));
+
+            alert(name + " added to your bill!");
+        });
+    });
+</script>
+</html>

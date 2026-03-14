@@ -1,0 +1,188 @@
+*{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif; 
+            
+            
+            background-color: #fdfbf7; 
+            
+            color: #333; 
+            line-height: 1.6;
+        }
+
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.9); 
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee; 
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b6b; 
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #ff6b6b;
+        }
+
+       
+        .dis {
+            
+            text-align: center;
+            padding: 80px 20px;
+            background-color: transparent; 
+        }
+
+        .dis h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: black;
+        }
+
+        .dis p {
+            font-size: 18px;
+            color: black;
+            margin-bottom: 30px;
+        }
+
+        .dis button {
+            background-color: #ff6b6b;
+            color: white; 
+            border: none;
+            padding: 15px 45px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        .dis button{
+            animation: pulse 0.5s ease-in infinite;
+        }
+        @keyframes pulse
+        {
+            0%{ transform: scale(1); }
+    50%{ transform: scale(1.1); }
+    100%{ transform: scale(1); }
+        }
+        .this button:hover {
+            background-color: #ff4757;
+            transform: translateY(-3px);
+        }
+
+   
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 32px;
+            color: #222;
+            font-weight: bold;
+        }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white; 
+            border-radius: 15px;
+            width: 30%;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #eee; 
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+  
+        .product-card:hover {
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #222;
+            font-weight: bold;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: #777; 
+            margin-bottom: 20px;
+        }
+
+        .price {
+            display: block;
+            color: #ff6b6b; 
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .buy {
+            background-color: #333; 
+            color: white;
+            border: none;
+            padding: 12px 0;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 8px;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .buy:hover {
+            background-color: #ff6b6b; 
+        }
+    
+        footer {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }

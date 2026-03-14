@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wearables - Electrofy</title>
+    <style>
+        /* CSS stays exactly as the original about page */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #fdfbf7; color: #333; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: rgba(255, 255, 255, 0.95); padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #eee; }
+        .logo { font-size: 24px; font-weight: bold; color: #ff6b6b; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+        nav a { color: #333; text-decoration: none; margin-left: 30px; font-size: 15px; font-weight: bold; transition: color 0.2s; }
+        nav a:hover { color: #ff6b6b; }
+        .about-hero { background-color: #333; color: white; padding: 100px 20px; text-align: center; }
+        .about-hero h1 { font-size: 48px; margin-bottom: 10px; }
+        .about-hero p { font-size: 20px; color: #ccc; }
+        .container { width: 90%; max-width: 1100px; margin: 60px auto; }
+        .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+        .product-card { background: white; padding: 40px; border-radius: 15px; text-align: center; border: 1px solid #eee; }
+        .product-card img { width: 100%; border-radius: 10px; margin-bottom: 20px; }
+        .product-card h3 { color: #ff6b6b; margin-bottom: 15px; }
+        .price { font-weight: bold; font-size: 20px; margin-bottom: 15px; display: block; }
+        .buy-btn { background: #333; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        footer { margin-top: auto; background-color: white; padding: 40px 20px; text-align: center; border-top: 1px solid #eee; color: #888; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Electrofy.</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="audio.html">Audio</a>
+            <a href="cameras.html">Cameras</a>
+            <a href="wearables.html">Wearables</a>
+        </nav>
+    </header>
+    <section class="about-hero">
+        <h1>Wearables Collection</h1>
+        <p>Innovation meets Elegance on your Wrist.</p>
+    </section>
+    <div class="container">
+        <div class="mission-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
+                <h3 class="product-title">Smart Watch Pro</h3>
+                <span class="price">$329.00</span>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=500" alt="Band">
+                <h3 class="product-title">Fitness Tracker</h3>
+                <span class="price">$79.00</span>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+        </div>
+    </div>
+    <footer><p>&copy; 2026 Electrofy. All rights reserved.</p></footer>
+    <script>
+        document.querySelectorAll('.buy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.product-card');
+                const name = card.querySelector('.product-title').innerText;
+                const price = parseInt(card.querySelector('.price').innerText.replace(/[^0-9]/g, ''));
+                let cart = JSON.parse(localStorage.getItem('electrofyCart')) || [];
+                cart.push({ name: name, price: price });
+                localStorage.setItem('electrofyCart', JSON.stringify(cart));
+                alert(name + " added to your bill!");
+            });
+        });
+    </script>
+</body>
+</html>
